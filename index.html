@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulpaVida Natural | Agroindustria Sostenible</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌿 PulpaVida Natural</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Pulpas</a>
+            <a href="#historia">Nuestra Planta</a>
+            <a href="#comunidad">Comunidad</a>
+            <button id="btnLogin" class="btn-outline">Acceso Clientes</button>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero fade-in">
+        <div class="hero-content">
+            <span class="badge-hero">100% Natural • Sin Conservantes</span>
+            <h1>Del Campo a tu Licuadora</h1>
+            <p>Transformamos la mejor cosecha de nuestros campesinos en pulpas listas para tu hogar o negocio. Apoyamos el agro colombiano con cada vaso.</p>
+            <div class="hero-btns">
+                <a href="#productos" class="btn-primary">Ver Catálogo</a>
+                <a href="https://wa.me/1234567890" class="btn-secondary"><i class="fab fa-whatsapp"></i> Pedir ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="productos" class="productos section-padding">
+        <div class="section-header">
+            <h2>Nuestras Cosechas</h2>
+            <p>Haz clic en cada fruta para conocer su origen, el campesino que la cultivó y las presentaciones disponibles.</p>
+        </div>
+        <div class="grid-productos">
+            <div class="card-producto producto-clickable" data-fruta="mora">
+                <div class="img-placeholder" style="background-color: #ffcccc;">🍓</div>
+                <h3>Mora Silvestre</h3>
+                <span class="ver-mas">Ver detalles 🔍</span>
+            </div>
+            <div class="card-producto producto-clickable" data-fruta="mango">
+                <div class="img-placeholder" style="background-color: #ffe6cc;">🥭</div>
+                <h3>Mango Dulce</h3>
+                <span class="ver-mas">Ver detalles 🔍</span>
+            </div>
+            <div class="card-producto producto-clickable" data-fruta="lulo">
+                <div class="img-placeholder" style="background-color: #e6ffcc;">🥝</div>
+                <h3>Lulo Refrescante</h3>
+                <span class="ver-mas">Ver detalles 🔍</span>
+            </div>
+            <div class="card-producto producto-clickable" data-fruta="maracuya">
+                <div class="img-placeholder" style="background-color: #fff4cc;">🟡</div>
+                <h3>Maracuyá</h3>
+                <span class="ver-mas">Ver detalles 🔍</span>
+            </div>
+            <div class="card-producto producto-clickable" data-fruta="guanabana">
+                <div class="img-placeholder" style="background-color: #f2f2f2;">🍈</div>
+                <h3>Guanábana</h3>
+                <span class="ver-mas">Ver detalles 🔍</span>
+            </div>
+            <div class="card-producto producto-clickable" data-fruta="fresa">
+                <div class="img-placeholder" style="background-color: #ffe0e0;">🍎</div>
+                <h3>Fresa Premium</h3>
+                <span class="ver-mas">Ver detalles 🔍</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia" class="section-padding bg-light">
+        <div class="contenedor-historia">
+            <div class="texto-historia">
+                <span class="badge">Agroindustria Local</span>
+                <h2>PulpaVida Natural</h2>
+                <p>Somos una microempresa dedicada a la producción y comercialización de pulpa de frutas naturales congeladas. Nuestro modelo se basa en la <strong>Economía Circular</strong>.</p>
+                <div class="pasos-proceso">
+                    <div class="paso">
+                        <i class="fas fa-seedling"></i>
+                        <div>
+                            <h4>1. Compra Directa</h4>
+                            <p>Trabajamos con agricultores locales para asegurar fruta fresca y pagos justos.</p>
+                        </div>
+                    </div>
+                    <div class="paso">
+                        <i class="fas fa-vial"></i>
+                        <div>
+                            <h4>2. Procesamiento</h4>
+                            <p>Lavado profundo, despulpado técnico y empaque hermético.</p>
+                        </div>
+                    </div>
+                    <div class="paso">
+                        <i class="fas fa-snowflake"></i>
+                        <div>
+                            <h4>3. Congelación</h4>
+                            <p>Mantenemos sabor y vitaminas sin usar químicos ni conservantes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="imagen-historia">
+                <div class="foto-placeholder">🌱 Apoyo Total al Campesino</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comunidad" class="comentarios section-padding">
+        <div class="section-header">
+            <h2>Comunidad PulpaVida</h2>
+        </div>
+        <div id="lista-comentarios" class="lista-comentarios"></div>
+        <div class="caja-comentar">
+            <form id="formComentario">
+                <input type="text" id="nombreComentario" placeholder="Tu nombre" required>
+                <textarea id="textoComentario" rows="3" placeholder="Tu experiencia..." required></textarea>
+                <button type="submit" class="btn-primary">Publicar</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="modalAuth" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="auth-tabs">
+                <button id="tabLogin" class="active">Entrar</button>
+                <button id="tabRegistro">Registrarse</button>
+            </div>
+            <form id="formLogin" class="auth-form">
+                <input type="email" placeholder="Correo" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-primary w-100">Ingresar</button>
+            </form>
+            <form id="formRegistro" class="auth-form hidden">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn-primary w-100">Crear Cuenta</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalProducto" class="modal">
+        <div class="modal-content modal-fruta">
+            <span class="close-btn-fruta">&times;</span>
+            <div id="infoFrutaDetalle"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-box">
+                <h3>PulpaVida Natural</h3>
+                <p>Fomentando el agro colombiano.</p>
+            </div>
+            <div class="footer-box">
+                <h3>Redes</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copy"><p>&copy; 2026 PulpaVida Natural</p></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
