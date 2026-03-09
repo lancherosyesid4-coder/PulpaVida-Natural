@@ -1,44 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     const baseDatosFrutas = {
-        'mora': {
-            icono: '🍓', nombre: 'Mora Silvestre', color: '#ffcccc',
-            origen: 'Campesinos de Sumapaz',
-            cantidad: 'Bolsas de 250g y 500g.',
-            historia: 'Cultivada en clima frío por familias locales. Cada compra reduce el desperdicio del 20% de la cosecha anual.'
-        },
-        'mango': {
-            icono: '🥭', nombre: 'Mango Dulce', color: '#ffe6cc',
-            origen: 'Productores del Tolima',
-            cantidad: 'Bolsas de 250g y 1kg.',
-            historia: 'Seleccionamos mangos en su punto de azúcar natural. Sin agua añadida, pura fibra y sabor tropical.'
-        },
-        'lulo': {
-            icono: '🥝', nombre: 'Lulo Refrescante', color: '#e6ffcc',
-            origen: 'Fincas del Eje Cafetero',
-            cantidad: 'Bolsas de 250g.',
-            historia: 'Procesado el mismo día de la cosecha para mantener la vitamina C y el toque cítrico intacto.'
-        },
-        'maracuya': {
-            icono: '🟡', nombre: 'Maracuyá', color: '#fff4cc',
-            origen: 'Cultivos del Valle del Cauca',
-            cantidad: 'Bolsas de 250g y 500g.',
-            historia: 'La "fruta de la pasión" traída directamente de pequeños productores que usan técnicas de riego sostenible.'
-        },
-        'guanabana': {
-            icono: '🍈', nombre: 'Guanábana', color: '#f2f2f2',
-            origen: 'Huertas de los Santanderes',
-            cantidad: 'Bolsas de 500g (Pura pulpa blanca).',
-            historia: 'Separamos manualmente la semilla para entregarte solo la pulpa cremosa y medicinal de la guanábana fresca.'
-        },
-        'fresa': {
-            icono: '🍎', nombre: 'Fresa Premium', color: '#ffe0e0',
-            origen: 'Sabana de Bogotá',
-            cantidad: 'Bolsas de 250g.',
-            historia: 'Fresas seleccionadas por manos campesinas de Cundinamarca, lavadas y desinfectadas listas para licuar.'
-        }
+        'mora': { icono: '🍓', nombre: 'Mora Silvestre', color: '#ffcccc', origen: 'Campesinos de Sumapaz', cantidad: '250g y 500g', historia: 'Cultivada en altura para máximo sabor. Ayudamos a 15 familias recolectoras.' },
+        'mango': { icono: '🥭', nombre: 'Mango Dulce', color: '#ffe6cc', origen: 'Productores del Tolima', cantidad: '250g y 1kg', historia: 'Seleccionado en su punto de azúcar. Pura pulpa sin agua añadida.' },
+        'lulo': { icono: '🥝', nombre: 'Lulo Refrescante', color: '#e6ffcc', origen: 'Fincas del Eje Cafetero', cantidad: '250g', historia: 'Procesado al instante para mantener la vitamina C intacta.' },
+        'maracuya': { icono: '🟡', nombre: 'Maracuyá', color: '#fff4cc', origen: 'Valle del Cauca', cantidad: '250g y 500g', historia: 'Sostenibilidad hídrica en cada cultivo. Aroma y acidez perfectos.' },
+        'guanabana': { icono: '🍈', nombre: 'Guanábana', color: '#f2f2f2', origen: 'Santanderes', cantidad: '500g', historia: 'Separada manualmente para darte solo la carne cremosa de la fruta.' },
+        'fresa': { icono: '🍎', nombre: 'Fresa Premium', color: '#ffe0e0', origen: 'Sabana de Bogotá', cantidad: '250g', historia: 'Lavada y desinfectada. Lista para licuar con leche o agua.' }
     };
 
+    // Modal Frutas
     const modalFruta = document.getElementById('modalProducto');
     const infoContainer = document.getElementById('infoFrutaDetalle');
     
@@ -47,13 +18,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const f = baseDatosFrutas[card.dataset.fruta];
             infoContainer.innerHTML = `
                 <div style="text-align:center;">
-                    <div style="font-size:4rem; background:${f.color}; width:80px; height:80px; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center;">${f.icono}</div>
+                    <div style="font-size:3.5rem; background:${f.color}; width:80px; height:80px; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center;">${f.icono}</div>
                     <h2 style="color:var(--primary); margin:10px 0;">${f.nombre}</h2>
                     <p style="color:var(--secondary); font-weight:bold;">📍 ${f.origen}</p>
                 </div>
-                <p style="margin-top:10px;"><strong>📦 Cantidad:</strong> ${f.cantidad}</p>
-                <p style="margin-top:10px;"><strong>🌱 Historia:</strong> ${f.historia}</p>
-                <button class="btn-primary" style="width:100%; margin-top:20px;" onclick="alert('Pedido iniciado vía WhatsApp')">Pedir ahora</button>
+                <p style="margin-top:15px;"><strong>📦 Presentación:</strong> ${f.cantidad}</p>
+                <p style="margin-top:10px;"><strong>🌱 El impacto:</strong> ${f.historia}</p>
+                <button class="btn-primary" style="width:100%; margin-top:20px;" onclick="window.open('https://wa.me/1234567890')">Pedir por WhatsApp</button>
             `;
             modalFruta.classList.add('show');
         });
@@ -61,31 +32,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelector('.close-btn-fruta').onclick = () => modalFruta.classList.remove('show');
 
-    // Modales de Auth
-    const modalAuth = document.getElementById('modalAuth');
-    document.getElementById('btnLogin').onclick = () => modalAuth.classList.add('show');
-    document.querySelector('.close-btn').onclick = () => modalAuth.classList.remove('show');
-
-    // Tabs
-    const tabL = document.getElementById('tabLogin');
-    const tabR = document.getElementById('tabRegistro');
-    tabL.onclick = () => { tabL.classList.add('active'); tabR.classList.remove('active'); document.getElementById('formLogin').classList.remove('hidden'); document.getElementById('formRegistro').classList.add('hidden'); };
-    tabR.onclick = () => { tabR.classList.add('active'); tabL.classList.remove('active'); document.getElementById('formRegistro').classList.remove('hidden'); document.getElementById('formLogin').classList.add('hidden'); };
-
     // Comentarios
     const formCom = document.getElementById('formComentario');
     const lista = document.getElementById('lista-comentarios');
     formCom.onsubmit = (e) => {
         e.preventDefault();
-        const div = document.createElement('div');
-        div.style.background = "#f9f9f9";
-        div.style.padding = "10px";
-        div.style.marginBottom = "10px";
-        div.style.borderRadius = "5px";
-        div.innerHTML = `<strong>${document.getElementById('nombreComentario').value}:</strong> <p>${document.getElementById('textoComentario').value}</p>`;
-        lista.prepend(div);
+        const n = document.getElementById('nombreComentario').value;
+        const t = document.getElementById('textoComentario').value;
+        const ini = n.split(' ').map(x => x[0]).join('').toUpperCase().substring(0, 2);
+
+        const card = document.createElement('div');
+        card.className = 'comentario-card fade-in';
+        card.innerHTML = `<div class="stars">⭐⭐⭐⭐⭐</div><p>"${t}"</p>
+            <div class="usuario"><div class="avatar" style="background:#444;">${ini}</div>
+            <div class="usuario-info"><strong>${n}</strong><span>Cliente Verificado</span></div></div>`;
+        lista.prepend(card);
         formCom.reset();
     };
 
-    window.onclick = (e) => { if (e.target == modalAuth) modalAuth.classList.remove('show'); if (e.target == modalFruta) modalFruta.classList.remove('show'); };
+    // Cerrar al clic fuera
+    window.onclick = (e) => {
+        if (e.target.classList.contains('modal')) e.target.classList.remove('show');
+    };
 });
